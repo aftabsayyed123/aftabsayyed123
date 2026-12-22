@@ -31,7 +31,7 @@ automations around how support and ops teams actually work.
 ## ⭐ Main projects
 
 ### 1 · LeadFlow — AI lead qualification with human approval
-[Code](https://github.com/aftabsayyed123/leadflow) · `Python` `LangGraph` `FastAPI` `OpenAI` `n8n` `Zoho CRM` `Gmail` `Docker`
+[**▶ Watch the demo (2:51)**](https://github.com/aftabsayyed123/leadflow/blob/main/docs/video/leadflow_demo.mp4) · [Code](https://github.com/aftabsayyed123/leadflow) · `Python` `LangGraph` `FastAPI` `OpenAI` `n8n` `Zoho CRM` `Gmail` `Docker`
 
 ![LeadFlow: approve the AI draft, sent to n8n → Zoho CRM + Gmail](assets/leadflow-approval.jpg)
 
@@ -40,7 +40,7 @@ automations around how support and ops teams actually work.
 - **Checked on real messy leads** (Hinglish, "1.2 crore", prompt injections) with a fact-level eval, not just tier accuracy · **71 tests** · Docker · CI
 
 ### 2 · Enterprise Customer Service Copilot — agent-assist for support teams
-[Code](https://github.com/aftabsayyed123/cs-copilot) · `FastAPI` `PostgreSQL` `Redis` `OpenAI` `JWT` `SSE` `Docker`
+[**▶ Watch the demo (1:24)**](https://github.com/aftabsayyed123/cs-copilot/blob/main/docs/video/copilot_demo.mp4) · [Code](https://github.com/aftabsayyed123/cs-copilot) · `FastAPI` `PostgreSQL` `Redis` `OpenAI` `JWT` `SSE` `Docker`
 
 ![Copilot: insight, next best actions and a grounded draft](assets/copilot-agent-assist.jpg)
 
@@ -49,7 +49,7 @@ automations around how support and ops teams actually work.
 - Multi-tenant, JWT roles, audit log, Redis job queue with retries and dead-letter list · **real-model check 10/10 at $0.0024** · **51 tests** on SQLite and Postgres
 
 ### 3 · LLM Evaluation & Monitoring Platform — measure before release, watch after
-[Code](https://github.com/aftabsayyed123/llm-eval-platform) · `Python` `FastAPI` `Prometheus` `Grafana` `PostgreSQL` `GitHub Actions`
+[**▶ Watch the demo (2:34)**](https://github.com/aftabsayyed123/llm-eval-platform/blob/main/docs/video/evalkit_demo.mp4) · [Code](https://github.com/aftabsayyed123/llm-eval-platform) · `Python` `FastAPI` `Prometheus` `Grafana` `PostgreSQL` `GitHub Actions`
 
 ![A bad release blocked by the quality gate](assets/evalkit-quality-gate.jpg)
 
@@ -58,7 +58,7 @@ automations around how support and ops teams actually work.
 - Connected to SupportPilot: the first real run found **two bugs in my own evaluator** (fixed and covered by tests) before trusting its verdict
 
 ### 4 · Agentic Network Incident Assistant — an on-call AI with guardrails
-[Code](https://github.com/aftabsayyed123/netops-incident-agent) · `Python` `scikit-learn` `LangGraph` `OpenAI` `Slack API` `Jira API` `MCP`
+[**▶ Watch the demo (1:46)**](https://github.com/aftabsayyed123/netops-incident-agent/blob/main/docs/video/netops_demo.mp4) · [Code](https://github.com/aftabsayyed123/netops-incident-agent) · `Python` `scikit-learn` `LangGraph` `OpenAI` `Slack API` `Jira API` `MCP`
 
 ![Slack approval: the agent's fix runs only after a human approves](assets/netops-slack-approval.jpg)
 
