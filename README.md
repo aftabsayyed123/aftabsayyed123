@@ -1,10 +1,15 @@
 # Hi, I'm Aftab Sayyed 👋
 
-### AI Automation Engineer · Python · LangGraph · RAG · n8n · FastAPI · Docker
+### AI Automation Engineer · LLM agents · RAG · LLM evaluation · Python · FastAPI · LangGraph · n8n
 
-I build AI agents and workflow automations that take repetitive work off support, sales and operations teams, with a human kept in the loop wherever a mistake would cost money. I have 7+ years of customer support and operations experience (VOIS / Vodafone, Tech Mahindra, Concentrix), so I design automations around how support teams actually work.
+I build AI agents and automations for support, sales and operations teams, and I build them the way production systems
+need to be built: **the AI extracts and drafts, plain code makes the decisions, and a person approves anything that
+costs money or touches customers.** Every project below is tested, containerised, and evaluated on real model runs.
 
-**Open to:** remote AI automation roles and freelance projects · 📍 Pune, India (IST, flexible overlap with EU/US)
+I have 7+ years of customer support and operations experience (VOIS / Vodafone, Tech Mahindra, Concentrix), so I design
+automations around how support and ops teams actually work.
+
+**Open to:** remote AI engineer / AI automation roles and freelance projects · 📍 Pune, India (IST, overlap with EU/US)
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-SupportPilot-2b5b84?style=for-the-badge)](https://54-206-181-199.sslip.io/demo/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/aftab-sayyed-18b818214/)
@@ -14,92 +19,81 @@ I build AI agents and workflow automations that take repetitive work off support
 
 ## What I can build for you
 
-| You need | I deliver |
-| --- | --- |
-| Fewer repetitive support tickets | An AI support agent that answers from your help docs (RAG), looks up orders securely and hands risky cases to a person |
-| Faster lead follow-up | Lead capture → AI scoring → CRM (Zoho, Salesforce, HubSpot) → personalised email with human approval |
-| Bookings and payments without manual work | Chat booking agents connected to Bókun, Stripe and Google Sheets, with driver or staff dispatch |
-| Automations you can trust in production | Error alerts, logging, retries, tests, Docker and HTTPS deployment |
+| You need | I deliver | Proof below |
+| --- | --- | --- |
+| Faster, smarter lead follow-up | Lead scoring with reasons, company research, AI-drafted replies a person approves, CRM + email automation | LeadFlow |
+| Support agents who answer faster without mistakes | Agent-assist: ticket understanding, policy-based next steps, grounded draft replies, PII masking, approval rules | Support Copilot, SupportPilot |
+| Confidence that your AI app is good *and stays* good | Evaluation datasets, calibrated LLM judges, CI quality gates, live quality/cost dashboards and alerts | LLM Eval Platform |
+| Operations agents you can trust | Agents with read-only tools, code that validates every claim, Slack approval, Jira tickets, postmortems | NetOps Incident Agent |
 
 ---
 
-## ⭐ Featured: SupportPilot (live, deployed)
+## ⭐ Main projects
 
-**AI customer support agent in Python, deployed to the cloud with Docker and HTTPS.**
-[**▶ Try the live demo**](https://54-206-181-199.sslip.io/demo/) · [Code](https://github.com/aftabsayyed123/supportpilot)
+### 1 · LeadFlow — AI lead qualification with human approval
+[Code](https://github.com/aftabsayyed123/leadflow) · `Python` `LangGraph` `FastAPI` `OpenAI` `n8n` `Zoho CRM` `Gmail` `Docker`
 
-![SupportPilot live demo](assets/supportpilot-demo.png)
+![LeadFlow: approve the AI draft, sent to n8n → Zoho CRM + Gmail](assets/leadflow-approval.jpg)
 
-```mermaid
-flowchart LR
-    C[Customer chat] -->|POST /chat| API[FastAPI]
-    API --> G[LangGraph agent]
-    G --> O[Order lookup tool<br/>email-verified]
-    G --> R[RAG answer<br/>Qdrant + OpenAI]
-    G --> H{Risky?}
-    H -->|yes| P[Pause: human approves,<br/>edits or rejects]
-    P --> T[Ticket]
-    T --> N[n8n webhook] --> S[Google Sheets]
-```
+- **LangGraph pipeline:** prompt-injection guard → fact extraction + company research in parallel → **deterministic scoring with reasons** → AI draft → **pause for human approval** → CRM
+- **End to end:** approved leads go through an **n8n** webhook into **Zoho CRM** and a **Gmail** reply; warm leads go to nurture with no email
+- **Checked on real messy leads** (Hinglish, "1.2 crore", prompt injections) with a fact-level eval, not just tier accuracy · **71 tests** · Docker · CI
 
-- **LangGraph agent** plans each message: order lookup, policy answer, both, or escalation to a human
-- **RAG with sources** over help-centre docs in Qdrant, with a confidence threshold and safe handoff
-- **Human-in-the-loop:** damaged items, wrong items and legal threats pause for a reviewer before any reply is sent
-- **Production setup:** Docker Compose, Caddy HTTPS, GitHub Actions CI, structured logging, AI cost tracking, rate limits and backups
-- **Quality:** 42 automated tests plus a 21-case RAG evaluation set, including prompt-injection checks
+### 2 · Enterprise Customer Service Copilot — agent-assist for support teams
+[Code](https://github.com/aftabsayyed123/cs-copilot) · `FastAPI` `PostgreSQL` `Redis` `OpenAI` `JWT` `SSE` `Docker`
 
-`Python` `OpenAI` `LangGraph` `FastAPI` `Pydantic` `Qdrant` `n8n` `Docker` `Caddy` `GitHub Actions` `pytest`
+![Copilot: insight, next best actions and a grounded draft](assets/copilot-agent-assist.jpg)
+
+- Reads each ticket (intent, sentiment incl. sarcasm, urgency, Hinglish), **masks PII before any AI call**, and **business rules — not the model — decide the next actions** (e.g. refunds over a limit need a supervisor)
+- Draft replies stream live, grounded in help articles; agents can't send what their role doesn't allow
+- Multi-tenant, JWT roles, audit log, Redis job queue with retries and dead-letter list · **real-model check 10/10 at $0.0024** · **51 tests** on SQLite and Postgres
+
+### 3 · LLM Evaluation & Monitoring Platform — measure before release, watch after
+[Code](https://github.com/aftabsayyed123/llm-eval-platform) · `Python` `FastAPI` `Prometheus` `Grafana` `PostgreSQL` `GitHub Actions`
+
+![A bad release blocked by the quality gate](assets/evalkit-quality-gate.jpg)
+
+- Versioned datasets, claim-level groundedness, an **LLM judge calibrated against human labels (Cohen's κ)** and **paired-bootstrap confidence intervals**, so noise isn't mistaken for a regression
+- **CI quality gate** fails a pull request when quality drops significantly; a live SDK scores production traffic into **Prometheus + Grafana** with alerts
+- Connected to SupportPilot: the first real run found **two bugs in my own evaluator** (fixed and covered by tests) before trusting its verdict
+
+### 4 · Agentic Network Incident Assistant — an on-call AI with guardrails
+[Code](https://github.com/aftabsayyed123/netops-incident-agent) · `Python` `scikit-learn` `LangGraph` `OpenAI` `Slack API` `Jira API` `MCP`
+
+![Slack approval: the agent's fix runs only after a human approves](assets/netops-slack-approval.jpg)
+
+- **Isolation Forest** detection + topology correlation turns 7 alarms into one P1 with a root-cause suspect
+- The agent investigates with **read-only tools only**; **code validates every citation and drops actions outside the runbook**
+- Risky fixes pause (LangGraph `interrupt`) for **Approve/Reject in Slack** (signed, replay-protected callbacks) → execution → **Jira ticket** → postmortem
+- **Stage-by-stage eval on real model runs: 100% across 15 incidents**, after fixing the gaps it exposed · MCP server for Claude Desktop · **43 tests**
+
+### ▶ SupportPilot — AI support agent, live in the cloud
+[**Try the live demo**](https://54-206-181-199.sslip.io/demo/) · [Code](https://github.com/aftabsayyed123/supportpilot) · `LangGraph` `RAG` `Qdrant` `FastAPI` `Docker` `Caddy` `AWS EC2`
+
+- Order lookup, policy answers with sources (RAG), and human review for risky cases; deployed on **AWS EC2** with Docker Compose, HTTPS, rate limits and backups · **62 tests** + a 21-case RAG eval
 
 ---
 
-## More projects
-
-### Hidden Gems Travel: AI booking, payment and driver dispatch
-A multilingual (EN/IT/ES/FR/PT) chat agent for a tour company that books tours, takes Stripe payments, signs Bókun API requests (HMAC) and dispatches drivers with Accept/Decline buttons. On-site cash goes into a Google Sheets ledger, and an error handler emails the cause and fix steps.
-
-```mermaid
-flowchart LR
-    A[Customer chat<br/>5 languages] --> B[AI agent + tour data]
-    B --> C[Python: validate + price]
-    C --> D[Bókun booking<br/>HMAC signed]
-    D --> E[Stripe Checkout]
-    E -->|paid webhook| F[Driver dispatch<br/>Accept / Decline]
-    F --> G[Cash ledger<br/>Google Sheets]
-```
-[Code](https://github.com/aftabsayyed123/hidden-gems-travel) · [99-second walkthrough](https://github.com/aftabsayyed123/hidden-gems-travel/blob/main/docs/video/hidden-gems-travel-walkthrough.mp4) · `n8n` `Python` `Stripe` `Bókun API` `Google Sheets` `Telegram`
-
-### LeadFlow AI 2.0: lead qualification and CRM automation
-Validates incoming leads, removes duplicates, scores them with AI, creates them in Zoho CRM and drafts a personalised sales email that a person approves before it is sent.
-
-```mermaid
-flowchart LR
-    A[Lead webhook] --> B[Validate + dedupe]
-    B --> C[AI analysis + score]
-    C --> D[Zoho CRM]
-    D --> E[AI sales email draft]
-    E --> F{Human approves?}
-    F -->|yes| G[Gmail send]
-```
-[Code](https://github.com/aftabsayyed123/leadflow-ai-automation) · [Video demo](https://youtu.be/WjzOJd96DA8) · `n8n` `OpenAI` `Zoho CRM` `Gmail` `Webhooks`
-
-### SupportPilot (n8n edition)
-The no-code first version of SupportPilot: RAG over support docs with Qdrant and Gemini, intent and priority routing, and handoff tickets in Google Sheets with email alerts.
-[Code](https://github.com/aftabsayyed123/supportpilot-ai-customer-support) · `n8n` `Qdrant` `Gemini` `Google Sheets` `Gmail`
+## Earlier n8n projects
+- **[Hidden Gems Travel](https://github.com/aftabsayyed123/hidden-gems-travel)** — multilingual booking agent: Bókun (HMAC-signed API), Stripe Checkout, driver dispatch, cash ledger · [99-second walkthrough](https://github.com/aftabsayyed123/hidden-gems-travel/blob/main/docs/video/hidden-gems-travel-walkthrough.mp4)
+- **[LeadFlow AI 2.0](https://github.com/aftabsayyed123/leadflow-ai-automation)** — the no-code first version of LeadFlow (n8n, OpenAI, Zoho CRM, Gmail) · [video](https://youtu.be/WjzOJd96DA8)
+- **[SupportPilot (n8n edition)](https://github.com/aftabsayyed123/supportpilot-ai-customer-support)** — RAG with Qdrant + Gemini, routing, handoff tickets
 
 ---
 
 ## Skills
 
-| Area | Tools |
+| Area | What I use |
 | --- | --- |
-| AI and agents | OpenAI API, Google Gemini, LangGraph, tool calling, prompt engineering, multilingual agents |
-| RAG | Qdrant, embeddings, retrieval evaluation, source citation |
-| Automation | n8n (webhooks, sub-workflows, error workflows, schedules), Make |
-| Backend | Python, FastAPI, Pydantic, REST APIs, webhooks, SQL |
-| Integrations | Zoho CRM, Salesforce, HubSpot, Stripe, Bókun, Google Sheets, Gmail, Telegram |
-| Deployment | Docker, Docker Compose, Caddy (HTTPS), GitHub Actions CI, logging, monitoring |
-| Ways of working | Cross-functional work with support, sales and operations teams; documentation; testing |
+| LLM apps & agents | OpenAI API (tool calling, JSON mode, streaming), LangGraph (state, fan-out, `interrupt`, checkpoints), prompt design, MCP |
+| RAG | Qdrant, embeddings, chunking, source citation, retrieval evaluation |
+| Evaluation & safety | Eval datasets, LLM-as-judge calibration, bootstrap CIs, CI quality gates, prompt-injection and PII guardrails |
+| Backend | Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, SQLite, Redis, REST APIs, webhooks, JWT |
+| Automation & integrations | n8n, Zoho CRM, Gmail, Slack (Block Kit, signed callbacks), Jira, Stripe, Bókun, Google Sheets |
+| ML | scikit-learn (Isolation Forest anomaly detection) |
+| DevOps & observability | Docker, Docker Compose, GitHub Actions, AWS EC2, Caddy/HTTPS, Prometheus, Grafana, structured logging, cost tracking |
+| Testing | pytest (unit, integration, fake-model tests), offline CI with deterministic stand-ins |
 
 ---
 
-*All projects use fictional data and demo or test modes. None are connected to any employer's systems.*
+*All projects use simulated or fictional data and demo/test modes. None are connected to any employer's systems.*
