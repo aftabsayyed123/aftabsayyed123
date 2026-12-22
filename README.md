@@ -81,6 +81,22 @@ automations around how support and ops teams actually work.
 
 ---
 
+## Experience
+
+**Senior Associate · _VOIS (Vodafone Intelligent Solutions)** · Jun 2022 – Present · Remote
+
+Technical support and operations for Vodafone customers and internal teams, working closely with IT, network operations and automation teams.
+
+- **Automation & process improvement:** worked with internal teams on automation and self-service projects (mapped repetitive support journeys, supplied real customer scenarios and edge cases, tested chatbot and knowledge-base flows before rollout); gave front-line feedback on CRM and ticketing workflows to improve routing, handovers and agent productivity
+- **Incident & technical support:** root cause analysis on complex issues across phone, chat and video; supported network incident handling with NOC and escalation teams (evidence, runbooks, clear tickets); cross-team resolution with IT and billing within SLA, including disaster-recovery troubleshooting
+- **Why it matters here:** the projects above come from these workflows: the support copilot, the lead agent and the network incident agent automate the kind of work I do and see every day
+
+**Senior Executive · Tech Mahindra** · May 2021 – May 2022
+
+- Customer retention, complaint-data analysis for churn signals, and customer-behaviour reports for sales and retention teams
+
+---
+
 ## Skills
 
 | Area | What I use |
