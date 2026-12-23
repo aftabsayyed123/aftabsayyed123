@@ -31,36 +31,36 @@ automations around how support and ops teams actually work.
 ## ⭐ Main projects
 
 ### 1 · LeadFlow — AI lead qualification with human approval
-[**▶ Watch the demo (2:51)**](https://github.com/aftabsayyed123/leadflow/blob/main/docs/video/leadflow_demo.mp4) · [Code](https://github.com/aftabsayyed123/leadflow) · `Python` `LangGraph` `FastAPI` `OpenAI` `n8n` `Zoho CRM` `Gmail` `Docker`
+**▶ Demo video (2:51) below** · [Code](https://github.com/aftabsayyed123/leadflow) · `Python` `LangGraph` `FastAPI` `OpenAI` `n8n` `Zoho CRM` `Gmail` `Docker`
 
-![LeadFlow: approve the AI draft, sent to n8n → Zoho CRM + Gmail](assets/leadflow-approval.jpg)
+https://github.com/user-attachments/assets/c195d62c-dd11-4ad5-8a9d-bc3f8b032e31
 
 - **LangGraph pipeline:** prompt-injection guard → fact extraction + company research in parallel → **deterministic scoring with reasons** → AI draft → **pause for human approval** → CRM
 - **End to end:** approved leads go through an **n8n** webhook into **Zoho CRM** and a **Gmail** reply; warm leads go to nurture with no email
 - **Checked on real messy leads** (Hinglish, "1.2 crore", prompt injections) with a fact-level eval, not just tier accuracy · **71 tests** · Docker · CI
 
 ### 2 · Enterprise Customer Service Copilot — agent-assist for support teams
-[**▶ Watch the demo (1:24)**](https://github.com/aftabsayyed123/cs-copilot/blob/main/docs/video/copilot_demo.mp4) · [Code](https://github.com/aftabsayyed123/cs-copilot) · `FastAPI` `PostgreSQL` `Redis` `OpenAI` `JWT` `SSE` `Docker`
+**▶ Demo video (1:24) below** · [Code](https://github.com/aftabsayyed123/cs-copilot) · `FastAPI` `PostgreSQL` `Redis` `OpenAI` `JWT` `SSE` `Docker`
 
-![Copilot: insight, next best actions and a grounded draft](assets/copilot-agent-assist.jpg)
+https://github.com/user-attachments/assets/65b525c6-e1f6-49b7-94b2-121e5a900d73
 
 - Reads each ticket (intent, sentiment incl. sarcasm, urgency, Hinglish), **masks PII before any AI call**, and **business rules — not the model — decide the next actions** (e.g. refunds over a limit need a supervisor)
 - Draft replies stream live, grounded in help articles; agents can't send what their role doesn't allow
 - Multi-tenant, JWT roles, audit log, Redis job queue with retries and dead-letter list · **real-model check 10/10 at $0.0024** · **51 tests** on SQLite and Postgres
 
 ### 3 · LLM Evaluation & Monitoring Platform — measure before release, watch after
-[**▶ Watch the demo (2:34)**](https://github.com/aftabsayyed123/llm-eval-platform/blob/main/docs/video/evalkit_demo.mp4) · [Code](https://github.com/aftabsayyed123/llm-eval-platform) · `Python` `FastAPI` `Prometheus` `Grafana` `PostgreSQL` `GitHub Actions`
+**▶ Demo video (2:34) below** · [Code](https://github.com/aftabsayyed123/llm-eval-platform) · `Python` `FastAPI` `Prometheus` `Grafana` `PostgreSQL` `GitHub Actions`
 
-![A bad release blocked by the quality gate](assets/evalkit-quality-gate.jpg)
+https://github.com/user-attachments/assets/7a777f72-51e8-4c5e-92d7-76a2e1dc0022
 
 - Versioned datasets, claim-level groundedness, an **LLM judge calibrated against human labels (Cohen's κ)** and **paired-bootstrap confidence intervals**, so noise isn't mistaken for a regression
 - **CI quality gate** fails a pull request when quality drops significantly; a live SDK scores production traffic into **Prometheus + Grafana** with alerts
 - Connected to SupportPilot: the first real run found **two bugs in my own evaluator** (fixed and covered by tests) before trusting its verdict
 
 ### 4 · Agentic Network Incident Assistant — an on-call AI with guardrails
-[**▶ Watch the demo (1:46)**](https://github.com/aftabsayyed123/netops-incident-agent/blob/main/docs/video/netops_demo.mp4) · [Code](https://github.com/aftabsayyed123/netops-incident-agent) · `Python` `scikit-learn` `LangGraph` `OpenAI` `Slack API` `Jira API` `MCP`
+**▶ Demo video (1:46) below** · [Code](https://github.com/aftabsayyed123/netops-incident-agent) · `Python` `scikit-learn` `LangGraph` `OpenAI` `Slack API` `Jira API` `MCP`
 
-![Slack approval: the agent's fix runs only after a human approves](assets/netops-slack-approval.jpg)
+https://github.com/user-attachments/assets/92fc8ca5-4741-4835-a3e7-08b33a2e81f5
 
 - **Isolation Forest** detection + topology correlation turns 7 alarms into one P1 with a root-cause suspect
 - The agent investigates with **read-only tools only**; **code validates every citation and drops actions outside the runbook**
